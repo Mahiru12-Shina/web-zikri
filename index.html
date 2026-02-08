@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio Dzikri| Web Designer & Slicing Specialist</title>
+
+    <style>
+      /* --- RESET & DASAR --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: #f4f7f6;
+        color: #2d3436;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        position: relative;
+        display: inline-block;
+        text-align: center;
+        width: 100%;
+      }
+
+      h2::after {
+        content: "";
+        width: 80px;
+        height: 4px;
+        background: #ff7675;
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 10px;
+      }
+
+      /* --- NAVIGASI --- */
+      nav {
+        background: #6c5ce7;
+        padding: 20px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        letter-spacing: 2px;
+      }
+
+      .logo span {
+        color: #ffeaa7;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 25px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #ffeaa7;
+      }
+
+      /* --- HERO SECTION --- */
+      .hero {
+        height: 90vh;
+        background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 10px;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+      .highlight {
+        color: #ffeaa7;
+      }
+
+      .cta-group .btn {
+        display: inline-block;
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+        margin: 5px;
+      }
+
+      .btn-primary {
+        background: #ff7675;
+        color: white;
+      }
+      .btn-outline {
+        border: 2px solid white;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #fa8281;
+        transform: translateY(-3px);
+      }
+      .btn-outline:hover {
+        background: white;
+        color: #6c5ce7;
+      }
+
+      /* --- SERVICES SECTION --- */
+      .services {
+        padding: 100px 0;
+        text-align: center;
+        background: white;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .service-card {
+        padding: 40px;
+        background: #f9f9ff;
+        border-radius: 20px;
+        transition: 0.3s;
+        border-bottom: 5px solid transparent;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        border-bottom: 5px solid #6c5ce7;
+      }
+
+      .icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      /* --- RESUME/TIMELINE SECTION --- */
+      .resume {
+        padding: 100px 0;
+        background: #f1f2f6;
+        text-align: center;
+      }
+
+      .resume-flex {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        text-align: left;
+        margin-top: 40px;
+      }
+
+      .resume-item {
+        background: white;
+        padding: 25px;
+        margin-bottom: 20px;
+        border-radius: 15px;
+        border-left: 5px solid #6c5ce7;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .year {
+        display: inline-block;
+        background: #ffeaa7;
+        padding: 3px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      /* --- KUMPULAN PROJECT (VERSI BARU TANPA FOTO) --- */
+      .work {
+        padding: 100px 0;
+        text-align: center;
+        background: white;
+      }
+
+      .grid-work {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .card {
+        min-height: 250px;
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        text-align: left;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      .p-portofolio {
+        background-color: #6c5ce7;
+      } /* Ungu */
+      .p-ppdb {
+        background-color: #00b894;
+      } /* Hijau */
+      .p-ecommerce {
+        background-color: #ff7675;
+      } /* Coral */
+
+      .card h3 {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 10px;
+      }
+      .card p {
+        font-size: 1rem;
+        opacity: 0.9;
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background: #2d3436;
+        color: white;
+        padding: 50px 0;
+        text-align: center;
+      }
+
+      .social-links a {
+        color: white;
+        margin: 0 10px;
+        text-decoration: none;
+      }
+      footer h3 {
+        font-size: 1.8rem;
+        margin: 15px 0;
+        color: #ffeaa7;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 992px) {
+        .resume-flex {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="container">
+        <div class="logo"><span>Portofolio</span></div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Layanan</a></li>
+          <li><a href="#resume">Riwayat</a></li>
+          <li><a href="#work">Project</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Halo, Saya <span class="highlight">Dzikri</span></h1>
+        <p>
+          Seorang Creator Antarmuka Web | Passionate tentang HTML & CSS yang
+          Estetik
+        </p>
+        <div class="cta-group">
+          <a href="#work" class="btn btn-primary">Lihat Project</a>
+          <a href="#resume" class="btn btn-outline">Tentang Saya</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="container">
+        <h2>Layanan Utama</h2>
+        <div class="service-grid">
+          <div class="service-card">
+            <span class="icon">🎨</span>
+            <h3>Web Design</h3>
+            <p>
+              Membuat struktur web yang rapi dan desain yang modern hanya dengan
+              HTML & CSS.
+            </p>
+          </div>
+          <div class="service-card">
+            <span class="icon">📱</span>
+            <h3>Responsive Design</h3>
+            <p>Website yang nyaman dibuka di HP, Tablet, maupun Laptop.</p>
+          </div>
+          <div class="service-card">
+            <span class="icon">🚀</span>
+            <h3>Slicing Design</h3>
+            <p>
+              Mengubah desain gambar menjadi kode web siap pakai yang sangat
+              ringan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume" class="resume">
+      <div class="container">
+        <h2>Riwayat Singkat</h2>
+        <div class="resume-flex">
+          <div class="res-col">
+            <h3>Pengalaman</h3>
+            <div class="resume-item">
+              <span class="year">2024 - Sekarang</span>
+              <h3>Freelance Web Maker</h3>
+              <p>
+                Fokus membantu UMKM membuat profil usaha berbasis web yang
+                elegan.
+              </p>
+            </div>
+            <div class="resume-item">
+              <span class="year">2023 - 2024</span>
+              <h3>UI Layout Assistant</h3>
+              <p>
+                Membantu tim dalam proses slicing desain statis menjadi elemen
+                web.
+              </p>
+            </div>
+          </div>
+          <div class="res-col">
+            <h3>Pendidikan</h3>
+            <div class="resume-item">
+              <span class="year">2022 - Sekarang</span>
+              <h3>smk teknologi</h3>
+              <p>
+                Mengasah logika pemrograman dan fokus pada teknologi Front-End.
+              </p>
+            </div>
+            <div class="resume-item">
+              <span class="year">2023</span>
+              <h3>Sertifikasi Web Dasar</h3>
+              <p>
+                Menyelesaikan pelatihan intensif mengenai struktur HTML5 dan
+                CSS3.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work">
+      <div class="container">
+        <h2>Kumpulan Project</h2>
+        <div class="grid-work">
+          <div class="card p-portofolio">
+            <div>
+              <h3>Web Portofolio</h3>
+              <p>
+                Website pribadi untuk menampilkan karya dan identitas
+                profesional. Menggunakan grid layout yang sangat rapi.
+              </p>
+            </div>
+          </div>
+
+          <div class="card p-ppdb">
+            <div>
+              <h3>Web PPDB Sekolah</h3>
+              <p>
+                Halaman pendaftaran siswa baru dengan formulir yang intuitif dan
+                tabel informasi pendaftaran sekolah.
+              </p>
+            </div>
+          </div>
+
+          <div class="card p-ecommerce">
+            <div>
+              <h3>Web E-Commerce</h3>
+              <p>
+                Tampilan toko online dengan grid produk yang menarik dan
+                navigasi belanja yang memudahkan pengguna.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>Tertarik untuk berkolaborasi?</p>
+        <h3>zenuaff@gmail.com</h3>
+        <div class="social-links">
+          <a href="#">Instagram</a> | <a href="#">LinkedIn</a> |
+          <a href="#">GitHub</a>
+        </div>
+        <hr style="margin: 30px auto; width: 50%; opacity: 0.2" />
+        <p>&copy; 2026 Dzikri. Dibuat dengan antusiasme HTML & CSS.</p>
+      </div>
+    </footer>
+  </body>
+</html>
